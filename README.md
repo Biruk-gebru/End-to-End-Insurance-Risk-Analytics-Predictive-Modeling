@@ -41,9 +41,9 @@ prod/
 - 🔄 Data quality assessment
 
 ### Task 2: Data Version Control (DVC)
-- ⏳ DVC installation and initialization
-- ⏳ Local remote storage setup
-- ⏳ Data versioning
+- ✅ DVC installation and initialization
+- ✅ Local remote storage setup
+- ✅ Data versioning and tracking
 
 ### Task 3: A/B Hypothesis Testing
 - ⏳ Test risk differences across provinces
@@ -85,11 +85,86 @@ cd prod
 
 # Install dependencies
 pip install -r requirements.txt
+```
+
+## 🔄 Data Version Control (DVC) Setup
+
+This project uses DVC to track and version large data files efficiently.
+
+### Initial Setup (Already Done)
+
+```bash
+# Install DVC
+pip install dvc
 
 # Initialize DVC
 dvc init
-dvc remote add -d localstorage /path/to/your/local/storage
+
+# Set up local remote storage
+dvc remote add -d localstorage /home/karanos/kiam/week3/dvc_storage
 ```
+
+### Getting the Data
+
+After cloning the repository, pull the data from DVC storage:
+
+```bash
+# Pull all tracked data files
+dvc pull
+```
+
+This will download:
+- `data/raw/MachineLearningRating_v3.txt` (~529 MB)
+- `data/processed/insurance_data_with_features.csv` (~537 MB)
+
+### DVC Workflow
+
+#### Checking Data Status
+```bash
+# Check status of DVC-tracked files
+dvc status
+
+# List all DVC-tracked files
+dvc list . data/raw
+dvc list . data/processed
+```
+
+#### Adding New Data Versions
+```bash
+# Track a new data file
+dvc add data/raw/new_data.csv
+
+# Commit the .dvc file to Git
+git add data/raw/new_data.csv.dvc
+git commit -m "feat: add new data version"
+
+# Push data to DVC remote
+dvc push
+```
+
+#### Switching Between Data Versions
+```bash
+# Checkout a specific git commit
+git checkout <commit-hash>
+
+# Pull the corresponding data version
+dvc pull
+```
+
+### DVC Remote Storage
+
+The project uses a local directory as DVC remote storage:
+- **Location**: `/home/karanos/kiam/week3/dvc_storage`
+- **Type**: Local filesystem storage
+- **Purpose**: Version control for large data files without committing them to Git
+
+### Tracked Data Files
+
+| File | Size | Description |
+|------|------|-------------|
+| `data/raw/MachineLearningRating_v3.txt` | ~529 MB | Raw insurance claim data (Feb 2014 - Aug 2015) |
+| `data/processed/insurance_data_with_features.csv` | ~537 MB | Processed data with engineered features |
+
 
 ## 🔄 Workflow
 
